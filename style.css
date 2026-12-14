@@ -9,3 +9,14 @@ html{scroll-behavior:smooth}.hero{gap:7vw;padding:7vw 10vw 8vw 7vw}.hero-text{te
 
 /* Selo interativo e alinhamento */
 #open.seal{padding:0;margin:0;overflow:visible;cursor:pointer;letter-spacing:normal;background:radial-gradient(circle at 32% 25%,#f4d994,#b68a40 65%,#79511c);color:#624515;box-shadow:0 4px 12px #0007;animation:sealGlow 2.8s infinite;}#open.seal:after{display:none}#open.seal:focus-visible{outline:3px solid #fff1c9;outline-offset:5px}.opened #open.seal{animation:none;pointer-events:none}.seal-hint{color:#e5ca89;margin:26px auto 0;font-size:.85rem;letter-spacing:.06em;animation:hintGlow 2.8s infinite}.opened .seal-hint{opacity:0;animation:none}@keyframes sealGlow{50%{box-shadow:0 0 24px 5px #e8c78088}}@keyframes hintGlow{50%{opacity:.65}}#programacao > .button,#programacao > .outline{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;height:56px;padding:0 26px;margin:8px 4px;box-sizing:border-box}@media(max-width:600px){#programacao > .button,#programacao > .outline{display:flex;width:min(240px,100%);margin:12px auto}}
+
+/* V8: envelope fixo, somente a carta se move */
+.envelope{isolation:isolate;perspective:none;overflow:visible}
+.envelope .flap{transform:none;transition:opacity .28s ease;z-index:3;filter:none}
+.opened .envelope .flap{transform:none;opacity:0;z-index:3}
+.envelope .letter{transform:translateY(0);transition:transform 1.05s .32s cubic-bezier(.22,.7,.25,1);z-index:1}
+.opened .envelope .letter{transform:translateY(-88%)}
+.envelope .pocket{z-index:2;pointer-events:none}
+#intro{transition:opacity .65s 1.55s,visibility .65s 1.55s}
+#intro:not(.opened){transition:none}
+@media(prefers-reduced-motion:reduce){.opened .envelope .letter{transform:none}#intro{transition:none}}
