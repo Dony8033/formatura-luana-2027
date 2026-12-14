@@ -20,3 +20,12 @@ html{scroll-behavior:smooth}.hero{gap:7vw;padding:7vw 10vw 8vw 7vw}.hero-text{te
 #intro{transition:opacity .65s 1.55s,visibility .65s 1.55s}
 #intro:not(.opened){transition:none}
 @media(prefers-reduced-motion:reduce){.opened .envelope .letter{transform:none}#intro{transition:none}}
+
+/* V9: frente do envelope permanente, sem troca de camadas */
+.envelope .flap,.opened .envelope .flap{opacity:1;transform:none;transition:none;z-index:3;pointer-events:none}
+.envelope .pocket,.opened .envelope .pocket{z-index:2;transition:none;clip-path:polygon(0 0,50% 53%,100% 0,100% 100%,0 100%)}
+.envelope .letter{z-index:1;transition:transform 1.15s .22s cubic-bezier(.22,.7,.25,1)}
+.opened .envelope .letter{transform:translateY(-108%)}
+#intro{transition:opacity .65s 1.55s,visibility .65s 1.55s}
+@media(max-height:750px){.envelope-scene{padding-top:clamp(30px,12vh,100px)}.opened .envelope .letter{transform:translateY(-82%)}}
+@media(prefers-reduced-motion:reduce){.opened .envelope .letter{transform:none}#intro{transition:none}}
