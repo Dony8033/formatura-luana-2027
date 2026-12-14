@@ -6,3 +6,25 @@ html{scroll-behavior:smooth}.hero{gap:7vw;padding:7vw 10vw 8vw 7vw}.hero-text{te
 
 /* Papelaria de luxo */
 #intro{background:radial-gradient(ellipse at 50% 40%,#12533c,#031b14 75%);transition:opacity .7s 1.65s,visibility .7s 1.65s}.envelope-scene{position:relative;z-index:2;width:min(86vw,480px);text-align:center;padding:30px 0}.envelope-scene>small{display:block;color:#e5ca89;font-size:.72rem;margin-top:14px}.envelope-scene>button{margin-top:30px;background:#e5ca89;color:#073c2c;letter-spacing:.06em;box-shadow:0 5px 25px #0004}.envelope{position:relative;width:100%;aspect-ratio:1.55;margin:28px auto 0;perspective:1200px;background:linear-gradient(135deg,#12563f,#063426);border:1px solid #c4a263;box-shadow:0 22px 55px #0008;border-radius:4px}.letter{position:absolute;inset:7% 7% 8%;background:#f8f1df;color:#164738;border:1px solid #c4a263;outline:1px solid #c4a263;outline-offset:-7px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .85s .55s ease;z-index:1;padding:12px}.letter h1{font-size:clamp(1.7rem,6vw,3.4rem);margin:0;color:#164738}.letter p{font-size:clamp(.48rem,1.6vw,.7rem);letter-spacing:.16em;margin:5px}.letter span{color:#a17a32;font-size:1.5rem}.pocket{position:absolute;inset:0;z-index:2;background:linear-gradient(145deg,#1b654b,#073d2c 50%,#104c37);clip-path:polygon(0 0,50% 53%,100% 0,100% 100%,0 100%);border:1px solid #c4a263}.flap{position:absolute;inset:0;z-index:3;background:linear-gradient(160deg,#23684f,#0a3c2b);clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .65s ease,z-index 0s .35s;filter:drop-shadow(0 2px 2px #d6b56b)}.seal{position:absolute;z-index:4;left:50%;top:54%;transform:translate(-50%,-50%);width:17%;aspect-ratio:1;border-radius:48%;background:radial-gradient(circle at 32% 25%,#f4d994,#b68a40 65%,#79511c);color:#624515;border:3px double #f5dba2;box-shadow:0 4px 12px #0007;display:grid;place-items:center;transition:opacity .25s,transform .3s}.seal svg{width:70%}.opened .seal{opacity:0;transform:translate(-50%,-50%) scale(.8)}.opened .flap{transform:rotateX(180deg);z-index:0}.opened .letter{transform:translateY(-72%)}.opened .envelope-scene>button{pointer-events:none}.envelope-scene .eyebrow{margin-bottom:0}@media(prefers-reduced-motion:reduce){.opened .letter{transform:none}}
+/* Alinhamento dos botões da programação */
+#programacao > .button,
+#programacao > .outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    height: 56px;
+    padding: 0 26px;
+    margin: 8px 4px;
+    box-sizing: border-box;
+}
+
+/* Ajuste para celulares */
+@media (max-width: 600px) {
+    #programacao > .button,
+    #programacao > .outline {
+        display: flex;
+        width: 240px;
+        margin: 12px auto;
+    }
+}
